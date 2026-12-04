@@ -11,16 +11,20 @@
 </head>
 <body>
   <div class="dashboard">
+    <p class="status" id="status" role="status" hidden></p>
     <header class="header">
       <div class="greeting">
         <p>Hi, Kajal</p>
-        <h1>Good Morning</h1>
+        <h1 id="greeting">Good Morning</h1>
       </div>
 
-      <label class="search">
+      <div class="search-wrap">
+        <label class="search">
         <span class="search__icon"><picture><source media="(max-width: 599px)" srcset="assets/m-search.svg"><img class=" ico"src="assets/search.svg" alt=""></picture></span>
-        <input type="search" id="search" placeholder="Search your location" aria-label="Search your location" autocomplete="off">
+        <input type="search" id="search" placeholder="Search your location" aria-label="Search your location" autocomplete="off" maxlength="60">
       </label>
+        <ul class="results" id="results" hidden></ul>
+      </div>
 
       <div class="controls">
         <button class="theme" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">
@@ -39,53 +43,41 @@
         <section class="card current" aria-label="Current weather">
           <p class="current__place">
             <span class="current__pin"><picture><source media="(max-width: 599px)" srcset="assets/m-location.svg"><img class=" ico"src="assets/location.svg" alt=""></picture></span>
-            Dhaka, Bangladesh
+            <span id="placeName">Loading…</span>
           </p>
+          <div class="current__actions">
+          <button class="chip" id="locate" type="button" title="Use my location" aria-label="Use my location">◎</button>
+          <button class="chip" id="favorite" type="button" title="Add to favorites" aria-label="Add to favorites" aria-pressed="false">☆</button>
           <button class="unit" id="unitToggle" type="button" aria-label="Switch temperature unit">
             <span class="unit__c only-desktop"><img class="ico" src="assets/celsius.svg" alt="°C"></span>
             <span class="unit__text">°C</span>
             <span class="unit__arrow"><picture><source media="(max-width: 599px)" srcset="assets/m-unit-chevron.svg"><img class=" ico"src="assets/chevron-white.svg" alt=""></picture></span>
           </button>
-          <div class="current__date">
-            <h2>Sunday</h2>
-            <p>04 Aug,2024</p>
           </div>
-          <div class="current__art"><picture><source media="(max-width: 599px)" srcset="assets/m-rain-big.svg"><img src="assets/rain-cloud.png" alt="Heavy rain"></picture></div>
+          <div class="current__date">
+            <h2 id="dayName">—</h2>
+            <p id="date"></p>
+          </div>
+          <div class="current__art" id="currentArt"></div>
           <div class="current__info">
-            <p class="current__temp"><b><span data-temp="28" data-suffix="°C">28°C</span></b><span>/<span data-temp="24" data-suffix="°C">24°C</span></span></p>
+            <p class="current__temp" id="currentTemp"></p>
             <div class="current__state">
-              <p>Heavy Rain</p>
-              <small>Feels like <span data-temp="31" data-suffix="°">31°</span></small>
+              <p id="condition"></p>
+              <small id="feels"></small>
             </div>
           </div>
         </section>
 
         <section class="card countries">
           <div class="card__head">
-            <h2>Others Countries</h2>
+            <h2>Favorite Cities</h2>
             <button class="link" id="seeAll" type="button" aria-expanded="false" aria-controls="countryList">
               <span id="seeAllText">See All</span>
               <span class="link__arrow"><picture><source media="(max-width: 599px)" srcset="assets/m-see-all.svg"><img class=" ico"src="assets/chevron-white.svg" alt=""></picture></span>
             </button>
           </div>
-          <ul class="countries__list" id="countryList">
-          <li class="country country--au" data-search="Australia Canberra">
-            <div class="country__info"><span class="country__land">Australia</span><h3>Canberra</h3><span class="country__state">Sunny</span></div>
-            <span class="art art--sun"><picture><source media="(max-width: 599px)" srcset="assets/m-country-sun.svg"><img src="assets/sun.png" alt=""></picture></span>
-            <p class="country__temp"><b><span data-temp="32" data-suffix="°">32°</span></b><span class="slash">/</span><span class="low"><span data-temp="24" data-suffix="°">24°</span></span></p>
-          </li>
-          <li class="country country--jp" data-search="Japan Tokyo">
-            <div class="country__info"><span class="country__land">Japan</span><h3>Tokyo</h3><span class="country__state">Mostly Sunny</span></div>
-            <span class="art art--partly"><picture><source media="(max-width: 599px)" srcset="assets/m-country-partly.svg"><img src="assets/partly-sunny.png" alt=""></picture></span>
-            <p class="country__temp"><b><span data-temp="30" data-suffix="°">30°</span></b><span class="slash">/</span><span class="low"><span data-temp="19" data-suffix="°">19°</span></span></p>
-          </li>
-          <li class="country country--jp country--extra" data-search="Japan Tokyo">
-            <div class="country__info"><span class="country__land">Japan</span><h3>Tokyo</h3><span class="country__state">Mostly Sunny</span></div>
-            <span class="art art--partly"><picture><source media="(max-width: 599px)" srcset="assets/m-country-partly.svg"><img src="assets/partly-sunny.png" alt=""></picture></span>
-            <p class="country__temp"><b><span data-temp="30" data-suffix="°">30°</span></b><span class="slash">/</span><span class="low"><span data-temp="19" data-suffix="°">19°</span></span></p>
-          </li>
-          </ul>
-          <p class="empty" id="empty" hidden>Nothing found</p>
+          <ul class="countries__list" id="countryList"></ul>
+          <p class="empty" id="empty" hidden>No favorites yet. Press ☆ to add a city.</p>
         </section>
       </div>
 
@@ -95,31 +87,31 @@
           <div class="highlights__grid">
           <article class="tile metric metric--wind">
             <h3 class="metric__title"><span class="metric__icon"><picture><source media="(max-width: 599px)" srcset="assets/m-wind.svg"><img class=" ico"src="assets/wind.svg" alt=""></picture></span>Wind Status</h3>
-            <p class="metric__value">7.90 <small>km/h</small></p>
-            <p class="metric__note">9:00 AM</p>
+            <p class="metric__value"><span id="wind">—</span> <small>km/h</small></p>
+            <p class="metric__note"><span id="windNote"></span></p>
           </article>
           <article class="tile metric metric--humidity">
             <h3 class="metric__title"><span class="metric__icon"><picture><source media="(max-width: 599px)" srcset="assets/m-humidity.svg"><img class=" ico"src="assets/humidity.svg" alt=""></picture></span>Humidity</h3>
-            <p class="metric__value">85 <small>%</small></p>
-            <p class="metric__note">Humidity is good</p>
+            <p class="metric__value"><span id="humidity">—</span> <small>%</small></p>
+            <p class="metric__note"><span id="humidityNote"></span></p>
           </article>
           <article class="tile sun-tile sun-tile--sunrise">
             <span class="sun-tile__icon"><picture><source media="(max-width: 599px)" srcset="assets/m-sunrise.svg"><img src="assets/sunrise.png" alt=""></picture></span>
-            <div><h3>Sunrise</h3><p>4:50 AM</p></div>
+            <div><h3>Sunrise</h3><p id="sunrise">—</p></div>
           </article>
           <article class="tile metric metric--uv">
             <h3 class="metric__title"><span class="metric__icon"><picture><source media="(max-width: 599px)" srcset="assets/m-uv.svg"><img class=" ico"src="assets/uv.svg" alt=""></picture></span>UV Index</h3>
-            <p class="metric__value">4 <small>UV</small></p>
-            <p class="metric__note">Moderate UV</p>
+            <p class="metric__value"><span id="uv">—</span> <small>UV</small></p>
+            <p class="metric__note"><span id="uvNote"></span></p>
           </article>
           <article class="tile metric metric--visibility">
             <h3 class="metric__title"><span class="metric__icon"><picture><source media="(max-width: 599px)" srcset="assets/m-eye.svg"><img class=" ico"src="assets/eye.svg" alt=""></picture></span>Visibility</h3>
-            <p class="metric__value">5 <small>km</small></p>
-            <p class="metric__note">9:00 AM</p>
+            <p class="metric__value"><span id="visibility">—</span> <small>km</small></p>
+            <p class="metric__note"><span id="visibilityNote"></span></p>
           </article>
           <article class="tile sun-tile sun-tile--sunset">
             <span class="sun-tile__icon"><picture><source media="(max-width: 599px)" srcset="assets/m-sunset.svg"><img src="assets/sunset.png" alt=""></picture></span>
-            <div><h3>Sunset</h3><p>6:45 PM</p></div>
+            <div><h3>Sunset</h3><p id="sunset">—</p></div>
           </article>
           </div>
         </section>
@@ -129,46 +121,14 @@
             <h2>10 Day Forecast</h2>
             <button class="link only-mobile" id="scrollNext" type="button">Scroll →</button>
           </div>
-          <ul class="forecast__list" id="forecastList">
-            <li class="day is-active" tabindex="0">
-              <span class="day__name">Today</span>
-              <span class="day__line"><img class="only-desktop" src="assets/line.svg" alt=""></span>
-              <span class="art art--rain"><picture><source media="(max-width: 599px)" srcset="assets/m-rain.svg"><img src="assets/rain-cloud.png" alt=""></picture></span>
-              <span class="day__temp"><span data-temp="28" data-suffix="°C">28°C</span></span>
-            </li>
-            <li class="day" tabindex="0">
-              <span class="day__name">Mon</span>
-              <span class="day__line"><img class="only-desktop" src="assets/line.svg" alt=""></span>
-              <span class="art art--partly"><picture><source media="(max-width: 599px)" srcset="assets/m-partly.svg"><img src="assets/partly-sunny.png" alt=""></picture></span>
-              <span class="day__temp"><span data-temp="31" data-suffix="°C">31°C</span></span>
-            </li>
-            <li class="day" tabindex="0">
-              <span class="day__name">Tue</span>
-              <span class="day__line"><img class="only-desktop" src="assets/line.svg" alt=""></span>
-              <span class="art art--rain"><picture><source media="(max-width: 599px)" srcset="assets/m-rain.svg"><img src="assets/rain-cloud.png" alt=""></picture></span>
-              <span class="day__temp"><span data-temp="27" data-suffix="°C">27°C</span></span>
-            </li>
-            <li class="day" tabindex="0">
-              <span class="day__name">Wed</span>
-              <span class="day__line"><img class="only-desktop" src="assets/line.svg" alt=""></span>
-              <span class="art art--storm"><picture><source media="(max-width: 599px)" srcset="assets/m-storm.svg"><img src="assets/storm.png" alt=""></picture></span>
-              <span class="day__temp"><span data-temp="29" data-suffix="°C">29°C</span></span>
-            </li>
-            <li class="day" tabindex="0">
-              <span class="day__name">Thu</span>
-              <span class="day__line"><img class="only-desktop" src="assets/line.svg" alt=""></span>
-              <span class="art art--partly"><picture><source media="(max-width: 599px)" srcset="assets/m-partly.svg"><img src="assets/partly-sunny.png" alt=""></picture></span>
-              <span class="day__temp"><span data-temp="32" data-suffix="°C">32°C</span></span>
-            </li>
-            <li class="day" tabindex="0">
-              <span class="day__name">Fri</span>
-              <span class="day__line"><img class="only-desktop" src="assets/line.svg" alt=""></span>
-              <span class="art art--sun"><picture><source media="(max-width: 599px)" srcset="assets/m-sun.svg"><img src="assets/sun.png" alt=""></picture></span>
-              <span class="day__temp"><span class="only-desktop"><span data-temp="34" data-suffix="°C">34°C</span></span><span class="only-mobile"><span data-temp="30" data-suffix="°C">30°C</span></span></span>
-            </li>
-          </ul>
+          <ul class="forecast__list" id="forecastList"></ul>
         </section>
       </div>
+      <section class="card wear" aria-live="polite">
+        <h2>What to Wear</h2>
+        <p class="wear__summary" id="wearSummary">Loading…</p>
+        <ul class="wear__list" id="wearList"></ul>
+      </section>
     </main>
   </div>
 
