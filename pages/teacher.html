@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет учителя</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wide">
+    <h1>Кабинет учителя</h1>
+    <nav class="tabs">
+      <button data-tab="works" class="active">Работы</button>
+      <button data-tab="tasks">Задания</button>
+      <button data-tab="grades">Оценки</button>
+    </nav>
+    <p id="message" role="status"></p>
+
+    <section id="works">
+      <form id="filter" class="card filters">
+        <select name="group"></select>
+        <select name="assignment"></select>
+        <input name="q" placeholder="Поиск по ученику">
+      </form>
+      <div id="list"></div>
+    </section>
+
+    <section id="tasks" hidden>
+      <form id="newTask" class="card">
+        <label>Название<input name="title" required maxlength="100"></label>
+        <label>Условие<textarea name="task" rows="4" required maxlength="3000"></textarea></label>
+        <label>Максимум баллов за задание
+          <input name="max_score" type="number" min="1" max="1000" required></label>
+        <label>Как распределять баллы (критерии)<textarea name="criteria" rows="3" maxlength="2000"
+          placeholder="Например (из 10): определения 4, этапы 4, оформление 2"></textarea></label>
+        <label>Лимит ошибок (если ошибок больше, не выше половины максимума; пусто: без лимита)
+          <input name="max_errors" type="number" min="0" max="999"></label>
+        <label>Для кого<select name="group"></select></label>
+        <button id="saveTask">Добавить задание</button>
+        <button id="cancelEdit" type="button" hidden>Отменить изменение</button>
+      </form>
+      <div id="taskList"></div>
+    </section>
+
+    <section id="grades" hidden>
+      <div class="card">
+        <label>Группа<select id="tableGroup"></select></label>
+        <button id="csv">Скачать CSV</button>
+        <button id="codes">Скачать личные коды группы</button>
+        <p class="muted">* оценка ИИ, преподаватель её ещё не подтвердил</p>
+        <div class="scroll"><table id="table"></table></div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/teacher.js"></script>
+</body>
+</html>

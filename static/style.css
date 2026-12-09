@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f2f4f8; color: #1c2230; }
+main { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+.card { background: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 12px #0001; }
+label { display: block; margin-bottom: 14px; font-weight: 600; }
+input, textarea, select { display: block; width: 100%; margin-top: 6px; padding: 10px; font: inherit; border: 1px solid #c8cfdb; border-radius: 8px; }
+label[hidden] { display: none; }
+img { display: block; max-width: 100%; border-radius: 8px; margin-bottom: 14px; }
+button { padding: 10px 18px; font: inherit; color: #fff; background: #2f5bea; border: 0; border-radius: 8px; cursor: pointer; }
+button:disabled { opacity: .5; }
+.grades input { width: 100px; margin: 0; }
+article > button { margin: 0 8px 8px 0; }
+.grades { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grades button { background: #e4e8f2; color: #1c2230; }
+.grades button.active { background: #1f9d55; color: #fff; }
+pre { white-space: pre-wrap; font: inherit; background: #f2f4f8; padding: 10px; border-radius: 8px; }
+.muted { color: #677084; font-size: 14px; }
+main.wide { max-width: 900px; }
+section[hidden], pre[hidden] { display: none; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tabs button { background: #e4e8f2; color: #1c2230; }
+.tabs button.active { background: #2f5bea; color: #fff; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters > * { flex: 1 1 180px; width: auto; margin: 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dde2ec; padding: 6px 10px; text-align: left; }

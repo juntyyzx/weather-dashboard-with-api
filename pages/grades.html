@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои оценки</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Мои оценки</h1>
+    <p><a href="/">← Сдать задание</a></p>
+    <form id="form" class="card">
+      <label>Личный код (выдаёт преподаватель)
+        <input name="code" required maxlength="20" autocomplete="off">
+      </label>
+      <button>Показать</button>
+      <p id="message" role="status"></p>
+    </form>
+    <h2 id="name"></h2>
+    <div id="list"></div>
+  </main>
+  <script src="/static/grades.js"></script>
+</body>
+</html>
